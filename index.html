@@ -127,14 +127,12 @@
                     const videoUrl = data.result.hd || data.result.sd;
                     document.getElementById('videoThumb').src = data.data.cover || '';
                     document.getElementById('videoTitle').textContent = data.data.title || 'Facebook Video';
-                    
-                    // Fixed property quote syntax
                     document.getElementById('hdDownloadBtn').href = `/api/proxy-download?url=${encodeURIComponent(videoUrl)}&q=hd`;
                 } else {
                     messageEl.textContent = data.error || "Could not fetch video. Make sure the link is public.";
                 }
             } catch (error) {
-                messageEl.textContent = "Server error occurred. Please try again later.";
+                messageEl.textContent = "Server connection failed. Please try again.";
             }
         }
     </script>
