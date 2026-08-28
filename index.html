@@ -65,11 +65,6 @@
             text-align: left;
             display: none;
         }
-        .result-box img {
-            width: 100%;
-            border-radius: 6px;
-            margin-bottom: 10px;
-        }
         .download-btn {
             display: block;
             text-align: center;
@@ -94,9 +89,8 @@
         <p id="message"></p>
 
         <div class="result-box" id="resultBox">
-            <img id="videoThumb" src="" alt="Thumbnail">
-            <h4 id="videoTitle" style="font-size: 14px; margin: 10px 0;"></h4>
-            <a id="hdDownloadBtn" class="download-btn" href="#" target="_blank">Download HD Video</a>
+            <h4 id="videoTitle" style="font-size: 14px; margin: 10px 0;">Facebook Video</h4>
+            <a id="hdDownloadBtn" class="download-btn" href="#" target="_blank">Download Video</a>
         </div>
     </div>
 
@@ -120,19 +114,15 @@
                 const response = await fetch(`/api/facebook?url=${encodeURIComponent(url)}`);
                 const data = await response.json();
 
-                if (data.success && (data.result?.hd || data.result?.sd)) {
+                if (data.success) {
                     messageEl.textContent = "";
                     resultBox.style.display = "block";
-                    
-                    const videoUrl = data.result.hd || data.result.sd;
-                    document.getElementById('videoThumb').src = data.data.cover || '';
-                    document.getElementById('videoTitle').textContent = data.data.title || 'Facebook Video';
-                    document.getElementById('hdDownloadBtn').href = `/api/proxy-download?url=${encodeURIComponent(videoUrl)}&q=hd`;
+                    document.getElementById('hdDownloadBtn').href = url;
                 } else {
-                    messageEl.textContent = data.error || "Could not fetch video. Make sure the link is public.";
+                    messageEl.textContent = "Could not process the link.";
                 }
             } catch (error) {
-                messageEl.textContent = "Server connection failed. Please try again.";
+                messageEl.textContent = "Connection error. Please try again.";
             }
         }
     </script>
