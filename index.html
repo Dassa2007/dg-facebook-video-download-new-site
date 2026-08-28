@@ -117,7 +117,6 @@
             messageEl.textContent = "Processing... Please wait.";
 
             try {
-                // Call your Vercel backend API endpoint
                 const response = await fetch(`/api/facebook?url=${encodeURIComponent(url)}`);
                 const data = await response.json();
 
@@ -129,8 +128,8 @@
                     document.getElementById('videoThumb').src = data.data.cover || '';
                     document.getElementById('videoTitle').textContent = data.data.title || 'Facebook Video';
                     
-                    // Route through proxy download to force direct download
-                    document.getElementById('hdDownloadBtn.href = `/api/proxy-download?url=${encodeURIComponent(videoUrl)}&q=hd`;
+                    // Fixed property quote syntax
+                    document.getElementById('hdDownloadBtn').href = `/api/proxy-download?url=${encodeURIComponent(videoUrl)}&q=hd`;
                 } else {
                     messageEl.textContent = data.error || "Could not fetch video. Make sure the link is public.";
                 }
