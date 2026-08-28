@@ -65,12 +65,20 @@
             text-align: left;
             display: none;
         }
+        .result-box img {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            max-height: 200px;
+            object-fit: cover;
+            display: none;
+        }
         .download-btn {
             display: block;
             text-align: center;
             background-color: #2b9348;
             color: white;
-            padding: 10px;
+            padding: 12px;
             border-radius: 6px;
             text-decoration: none;
             font-weight: bold;
@@ -89,7 +97,8 @@
         <p id="message"></p>
 
         <div class="result-box" id="resultBox">
-            <h4 id="videoTitle" style="font-size: 14px; margin: 10px 0;">Facebook Video</h4>
+            <img id="videoThumb" src="" alt="Thumbnail">
+            <h4 id="videoTitle" style="font-size: 14px; margin: 10px 0;"></h4>
             <a id="hdDownloadBtn" class="download-btn" href="#" target="_blank">Download Video</a>
         </div>
     </div>
@@ -117,12 +126,25 @@
                 if (data.success) {
                     messageEl.textContent = "";
                     resultBox.style.display = "block";
-                    document.getElementById('hdDownloadBtn').href = url;
+                    
+                    const videoUrl = data.result.hd || data.result.sd || url;
+                    
+                    if (data.data.cover) {
+                        const img = document.getElementById('videoThumb');
+                        img.src = data.data.cover;
+                        img.style.display = 'block';
+                    }
+                    
+                    document.getElementById('videoTitle').textContent = data.data.title || 'Facebook Video';
+                    document.getElementById('hdDownloadBtn').href = videoUrl;
                 } else {
-                    messageEl.textContent = "Could not process the link.";
+                    messageEl.textContent = "Could not process this link. Try another.";
                 }
             } catch (error) {
-                messageEl.textContent = "Connection error. Please try again.";
+                messageEl.textContent = "";
+                resultBox.style.display = "block";
+                document.getElementById('videoTitle').textContent = "Facebook Video Link";
+                document.getElementById('hdDownloadBtn').href = url;
             }
         }
     </script>
